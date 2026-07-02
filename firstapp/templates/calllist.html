@@ -1,0 +1,140 @@
+{% extends "masters.html" %}
+{% block title %}
+    Call logs
+{% endblock %}
+
+{% block content %}
+
+
+
+<h2 style="text-align:center;">Search Call</h2>
+<br>
+<form method="post" class="search-form" style="text-align:center;">
+    {% csrf_token %}
+    <div class="form-row">
+        {{ form.clientname.label }}
+        {{ form.clientname }}
+    </div>
+
+    <br>
+
+    <div class="form-row">
+        {{ form.branchname.label }}
+        {{ form.branchname }}
+    </div>
+
+    <br>
+
+    <div class="form-row">
+        {{ form.callon.label }}
+        {{ form.callon }}
+    </div>
+
+    <br>
+
+    <div class="form-row">
+        {{ form.status.label }}
+        {{ form.status }}
+    </div>
+
+    <br>
+
+    <div class="form-buttons">
+        <button type="submit">Search</button>
+        <a href="{% url 'calllogs' %}">
+            <button type="button">Reset</button>
+        </a>
+    </div>
+
+</form>
+<br>
+<center>
+    <h2>Call List</h2>
+
+<form class="makecall" action="{% url 'makecall' %}" method="post">
+    {% csrf_token %}
+    <div class="d-flex justify-content-end">
+        <button type="button"onclick="window.location.href='{% url "makecall" %}'">Add Call
+        </button>
+    </div>
+</form>
+
+<table class="table table-bordered table-striped">
+
+        <tr>
+            <th>Call Id</th>
+            <th>Client Name</th>
+            <th>Branch Name</th>
+            <th>Call On</th>
+            <th>Subject</th>
+            <th>Called By</th>
+            <th>Recieved By</th>
+            <th>Status</th>
+            <th>Resolved By</th>
+            <th>Description</th>
+            <th>Delete</th>
+            <th>Edit</th>
+            <th>Created On</th>
+            <th>Updated On</th>
+        </tr>
+
+        {% for call in calllogs %}
+        <tr>
+            <td>{{ call.callid }}</td>
+            <td>{{ call.clientname.clientname }}</td>
+            <td>{{ call.branchname.branchname }}</td>
+            <td>{{ call.callon }}</td>
+            <td>{{ call.subject }}</td>
+            <td>{{ call.calledby }}</td>
+            <td>{{ call.recievedby }}</td>
+            <td>{{ call.status }}</td>
+            <td>{{ call.resolvedby }}</td>
+            <td>{{ call.description }}</td>
+
+            <td>
+                <a href="{% url 'deletecall' call.callid %}"
+                class="btn btn-danger btn-sm"
+                onclick="return confirm('Are you sure you want to delete this call?');">Delete</a>
+            </td>
+            <td><a href="{% url 'editcall' call.callid %}?editclientname={{ clientname }}&editbranchname={{ branchname }}&editstatus={{ status }}&editcallon={{ callon }}">Edit</a></td>
+            <td>{{ call.created_at|date:"d-m-Y H:i" }}</td>
+            <td>{{ call.updated_at|date:"d-m-Y H:i" }}</td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="12 ">No calls found</td>
+        </tr>
+{% endfor %}
+</table>
+<nav>
+<ul class="pagination justify-content-center">
+
+    {% if calllogs.has_previous %}
+      <li class="page-item">
+        <a class="page-link"
+           href="?page={{ calllogs.previous_page_number }}&clientname={{ clientname }}&status={{ status }}&branchname={{ branchname }}&callon={{ callon }}">
+           Previous
+        </a>
+      </li>
+    {% endif %}
+
+    <li class="page-item active">
+      <span class="page-link">
+        Page {{ calllogs.number }} of {{ calllogs.paginator.num_pages }}
+      </span>
+    </li>
+
+    {% if calllogs.has_next %}
+      <li class="page-item">
+        <a class="page-link"
+           href="?page={{ calllogs.next_page_number }}&clientname={{ clientname }}&status={{ status }}&branchname={{ branchname }}&callon={{ callon }}">
+           Next
+        </a>
+      </li>
+    {% endif %}
+
+</ul>
+</nav>
+        <a href="{% url 'clientlist' %}">Back To List</a></td>
+</center>
+{% endblock %}

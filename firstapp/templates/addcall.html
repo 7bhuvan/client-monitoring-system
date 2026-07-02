@@ -1,0 +1,16 @@
+{% extends "masters.html" %}
+{% block title %}Make call {% endblock %}
+
+{% block content %}
+<center>
+    <h2>Make/Edit call</h2>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Save</button>
+        <button type="button"onclick="window.location.href='{% url "calllogs" %}'">Cancel
+        </button>
+
+    </form>
+</center>
+{% endblock %}

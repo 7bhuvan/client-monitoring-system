@@ -1,0 +1,59 @@
+/* NAVBAR */
+.navbar {
+    position: fixed;          /* ALWAYS ON TOP */
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 55px;
+    background: linear-gradient(to right, #6a5acd, #1e90ff);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 20px;
+    z-index: 1000;
+}
+
+/* LINKS */
+.navbar a {
+    color: white;
+    text-decoration: none;
+    margin-right: 20px;
+    font-weight: 500;
+}
+
+.navbar a:hover {
+    text-decoration: underline;
+}
+
+/* DROPDOWN */
+.dropdown {
+    position: relative;
+    display: inline-block;
+}
+
+.dropdown-menu {
+    display: none;
+    position: absolute;
+    background: white;
+    min-width: 160px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+    top: 100%;
+    left: 0;
+    z-index: 999;
+}
+
+.dropdown-menu a {
+    color: #333;
+    padding: 10px;
+    display: block;
+}
+
+.dropdown:hover .dropdown-menu {
+    display: block;
+}
+
+/* PAGE CONTENT OFFSET */
+.content {
+    margin-top: 70px;  /* VERY IMPORTANT */
+    padding: 20px;
+}

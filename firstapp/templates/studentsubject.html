@@ -1,0 +1,38 @@
+{% extends "masters.html" %}
+
+{% block content %}
+
+<h3 class="text-center">Student: {{ student_name }}</h3>
+<form method="POST">
+{% csrf_token %}
+<center>
+<table class="table table-bordered table-striped" style="width:400px; margin:auto;">
+<tr>
+    <th>Slno</th>
+    <th>Check Box</th>
+    <th>Subjects</th>
+</tr>
+
+{% for subject in subjects %}
+<tr>
+    <td>{{ forloop.counter }}</td>
+    <td>
+    <input type="checkbox" name="subjects" value="{{ subject.Subjectid }}"
+            {% if subject.Subjectid in selected_subjects %} checked 
+    {% endif %}>
+    </td>                                                                                                                                                                                                                         
+    <td>{{ subject.Subjectname }}</td>
+</tr> 
+{% endfor %} 
+
+
+</table>
+
+<br>
+<button type="submit">Save</button>
+<button type="button"onclick="window.location.href='{% url "studentlist" %}'">Cancel
+</button>
+</center>
+</form>
+
+{% endblock %}

@@ -1,0 +1,18 @@
+{% extends "masters.html" %}
+{% block title %}Make payment {% endblock %}
+
+{% block content %}
+<center>
+
+    <h2>Make/Edit payment</h2>
+
+
+<form method="post">
+  {% csrf_token %}
+  {{ form.as_p }}
+  <button type="submit">Save</button>
+  <button type="button"onclick="window.location.href='{% url "paymenthistory" %}'">Cancel
+  </button>
+
+</center>
+{% endblock %} 

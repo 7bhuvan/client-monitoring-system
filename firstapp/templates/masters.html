@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+{% load django_bootstrap5 %}
+
+
+{% block navbar %}
+{% bootstrap_css %}
+{% bootstrap_javascript %}
+
+<div class="container-fluid bg-info text-light text-center py-3">
+    <h2>Client Monitoring System</h2>
+</div>
+ 
+<nav class="navbar navbar-expand-lg bg-light position-relative">
+  <div class="container-fluid">
+
+    <!-- FULL WIDTH MENU -->
+    <ul class="navbar-nav nav-fill w-100 text-center pe-5">
+
+      <li class="nav-item">
+        <a class="nav-link" href="{% url 'mypage' %}">HOME</a>
+      </li>
+
+      <li class="nav-item dropdown">
+        <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">
+          CLIENT
+        </a>
+        <ul class="dropdown-menu">
+          <li><a class="dropdown-item" href="{% url 'addclient' %}">Add Client</a></li>
+          <li><a class="dropdown-item" href="{% url 'clientlist' %}">Client List</a></li> 
+        </ul>
+      </li>
+
+      <li class="nav-item dropdown">
+        <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">
+          BRANCH
+        </a>
+        <ul class="dropdown-menu">
+          <li><a class="dropdown-item" href="{% url 'addbranch' %}">Add Branch</a></li>
+          <li><a class="dropdown-item" href="{% url 'branchlist' %}">Branch List</a></li>
+        </ul>
+      </li>
+
+      <li class="nav-item dropdown">
+        <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">
+          PAYMENT
+        </a>
+        <ul class="dropdown-menu">
+          <li><a class="dropdown-item" href="{% url 'newpayment' %}">Add Payment</a></li>
+          <li><a class="dropdown-item" href="{% url 'paymenthistory' %}">Payment List</a></li>
+        </ul>
+      </li>
+
+      <li class="nav-item dropdown">
+        <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">
+          CALL
+        </a>
+        <ul class="dropdown-menu">
+          <li><a class="dropdown-item" href="{% url 'makecall' %}">Add Call</a></li>
+          <li><a class="dropdown-item" href="{% url 'calllogs' %}">Call List</a></li>
+        </ul>
+      </li>
+
+      <li class="nav-item dropdown">
+        <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">
+          STUDENT
+        </a>
+        <ul class="dropdown-menu">
+          <li><a class="dropdown-item" href="{% url 'studentlist' %}">Student List</a></li>
+          <li><a class="dropdown-item" href="{% url 'subjectlist' %}">Subject List</a></li>
+        </ul>
+      </li>
+
+    </ul>
+
+    <!-- RIGHT SIDE -->
+    <div class="position-absolute end-0 me-4 text-end">
+        <a href="{% url 'logout' %}" class="text-danger text-decoration-none">Logout</a>
+      <div>User ID: {{ request.session.userId }}</div>
+    </div>
+
+  </div>
+</nav>
+{% if messages %}
+    {% for message in messages %}
+        <div class="alert alert-{{ message.tags }} alert-dismissible fade show m-2">
+            {{ message }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    {% endfor %}
+{% endif %}
+{% endblock %}

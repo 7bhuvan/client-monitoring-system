@@ -1,0 +1,14 @@
+{% extends "auth_login.html" %}
+
+
+{% block content %}
+<center>
+<form method="POST">
+     {% csrf_token %}
+    
+    {{ form.as_p }}
+    <input type="hidden" name="next" value="{{ next }}">
+    <button type="submit">Login</button>
+</form></center>
+
+{% endblock %}

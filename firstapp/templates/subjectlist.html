@@ -1,0 +1,33 @@
+{% extends "masters.html" %}
+
+{% block content %}
+
+<div class="container mt-4">
+    <h3 class="text-center">Subject List</h3>
+    <br>
+    <table class="table table-bordered">
+        <thead>
+            <tr>
+                <th>Subject Id</th> 
+                <th>Subject Name</th>
+                <th>Student</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for subject in subjects %}
+            <tr>
+                <td>{{ subject.Subjectid }}</td>
+                <td>{{ subject.Subjectname }}</td>
+                <td><a href="{% url 'subjectstudents' subject.Subjectid %}">Student</a></td>
+                
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="3">No Subjects Found</td>   
+            </tr> 
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+{% endblock %}

@@ -1,0 +1,16 @@
+{% extends "masters.html" %}
+{% block title %}ADD BRANCH {% endblock %}
+
+{% block content %}
+<center>
+    <h2>Add/Edit Branch</h2>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Save</button>
+        <button type="button"onclick="window.location.href='{% url "branchlist" %}'">Cancel
+        </button>
+        </a>
+    </form>
+</center>
+{% endblock %}
